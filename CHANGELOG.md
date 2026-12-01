@@ -3,6 +3,15 @@
 Each release has a section here. When updates are on (`docs/plans/m10-auto-update.md`), `mygo build`
 reads the update window's notes from the section of the version (`## 0.5.0`) and fails without one.
 
+## 0.15.1
+
+No database change; the app updates itself from 0.15.0.
+
+- **Windows: no more console windows flashing in the background.** Once GitHub (`gh`) was connected,
+  the app opened a console window every few minutes, and again for each task's git checks. The app
+  now starts these helper programs without a window.
+- Demo mode no longer crashes when sync is touched.
+
 ## 0.15.0
 
 No database change; the app updates itself from 0.13.0 and 0.14.0.

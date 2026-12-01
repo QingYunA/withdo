@@ -13,8 +13,8 @@ android {
         applicationId = "xyz.sriai.adhdtodo"
         minSdk = 26
         targetSdk = 35
-        versionCode = 22
-        versionName = "0.15.0"
+        versionCode = 23
+        versionName = "0.15.1"
     }
     // Release signing comes from the environment (scripts/android-release.sh reads the passwords
     // from the keychain); the keystore lives outside the repo. Without it a release build is
