@@ -14,6 +14,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/QingYunA/adhd-todo/internal/procutil"
 )
 
 // Action is what Ensure did.
@@ -120,7 +122,9 @@ func replace(link, bundled, reason string) (Result, error) {
 func versionOf(path string) (string, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), versionTimeout)
 	defer cancel()
-	out, err := exec.CommandContext(ctx, path, "--version").Output()
+	cmd := exec.CommandContext(ctx, path, "--version")
+	procutil.HideWindow(cmd)
+	out, err := cmd.Output()
 	if err != nil {
 		return "", err
 	}

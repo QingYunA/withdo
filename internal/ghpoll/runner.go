@@ -11,6 +11,8 @@ import (
 	"runtime"
 	"strings"
 	"time"
+
+	"github.com/QingYunA/adhd-todo/internal/procutil"
 )
 
 // Output is what a gh run printed.
@@ -112,6 +114,7 @@ func (r *ExecRunner) Run(ctx context.Context, args ...string) (Output, error) {
 	var stdout, stderr bytes.Buffer
 	cmd := exec.CommandContext(ctx, path, args...)
 	cmd.Stdout, cmd.Stderr = &stdout, &stderr
+	procutil.HideWindow(cmd)
 	cmd.Env = append(os.Environ(), "GH_PROMPT_DISABLED=1", "NO_COLOR=1", "GH_NO_UPDATE_NOTIFIER=1")
 	cmd.WaitDelay = time.Second // a stuck child must not hold the pipes open
 	out := func() Output { return Output{Stdout: stdout.Bytes(), Stderr: stderr.Bytes()} }
