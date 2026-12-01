@@ -12,6 +12,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/QingYunA/adhd-todo/internal/procutil"
 )
 
 // ErrNotRepo means the directory is missing or not inside a git repository.
@@ -82,6 +84,7 @@ func repoRoot(ctx context.Context, toplevel string) string {
 func git(ctx context.Context, dir string, args ...string) (string, error) {
 	cmd := exec.CommandContext(ctx, "git", args...)
 	cmd.Dir = dir
+	procutil.HideWindow(cmd)
 	var stdout bytes.Buffer
 	cmd.Stdout = &stdout
 	if err := cmd.Run(); err != nil {

@@ -9,6 +9,8 @@ import (
 	"runtime"
 	"strings"
 	"time"
+
+	"github.com/QingYunA/adhd-todo/internal/procutil"
 )
 
 // Runner runs a command and returns what it printed (both streams). The app uses the real one;
@@ -133,6 +135,7 @@ func (e *Env) run(ctx context.Context, path string, args ...string) ([]byte, err
 	cmd.Env = append(os.Environ(), "PATH="+searchPath(dirs, os.Getenv("PATH")))
 	var out bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &out, &out
+	procutil.HideWindow(cmd)
 	err := cmd.Run()
 	return out.Bytes(), err
 }
